@@ -16,7 +16,6 @@
       color:#e6e1d9;
     }
 
-    /* HERO */
     header{
       position:relative;
       height:100vh;
@@ -83,6 +82,17 @@
 
     .btn:hover{
       background:#d6b97b;
+      color:#0a0908;
+    }
+
+    .btn-localizacao{
+      margin-left:10px;
+      border-color:#ffffff;
+      color:#ffffff;
+    }
+
+    .btn-localizacao:hover{
+      background:#ffffff;
       color:#0a0908;
     }
 
@@ -207,7 +217,9 @@
 <section id="contato" class="fade">
   <h2>Contato</h2>
   <p>Reserve sua data e viva o encanto do engenho</p>
+
   <button class="btn" onclick="abrirWhatsApp()">WhatsApp</button>
+  <button class="btn btn-localizacao" onclick="abrirMapa()">Ver Localização</button>
 </section>
 
 <footer>
@@ -223,6 +235,11 @@
     const numero='5583999999999';
     const mensagem='Olá, gostaria de agendar um evento na Casa do Engenho';
     window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`,'_blank');
+  }
+
+  function abrirMapa(){
+    const url = "https://www.google.com/maps?q=Guarabira+PB";
+    window.open(url, '_blank');
   }
 
   const elements=document.querySelectorAll('.fade');

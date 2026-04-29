@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casa de Engenho</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:wght@400;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+
+    body{
+      font-family:'Lora', serif;
+      background:#0a0908;
+      color:#e6e1d9;
+    }
+
+    /* HERO */
+    header{
+      position:relative;
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+
+    .bg-img{
+      position:absolute;
+      inset:0;
+      background:url('img.jpg') center/cover no-repeat;
+      filter:brightness(0.45) contrast(1.1);
+      z-index:1;
+      transform:scale(1.05);
+      animation: zoom 20s infinite alternate;
+    }
+
+    @keyframes zoom{
+      from{ transform:scale(1.05); }
+      to{ transform:scale(1.15); }
+    }
+
+    header::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(rgba(10,9,8,0.6), rgba(10,9,8,0.9));
+      z-index:2;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:3;
+    }
+
+    header h1{
+      font-family:'Cinzel', serif;
+      font-size:3.8rem;
+      letter-spacing:5px;
+      color:#d6b97b;
+    }
+
+    header p{
+      margin-top:12px;
+      font-style:italic;
+      font-family:'Playfair Display', serif;
+      opacity:0.9;
+    }
+
+    .btn{
+      margin-top:25px;
+      padding:12px 32px;
+      background:transparent;
+      border:1px solid #d6b97b;
+      color:#d6b97b;
+      cursor:pointer;
+      transition:.4s;
+      font-family:'Cinzel', serif;
+      letter-spacing:1px;
+    }
+
+    .btn:hover{
+      background:#d6b97b;
+      color:#0a0908;
+    }
+
+    section{
+      padding:90px 20px;
+      text-align:center;
+    }
+
+    h2{
+      font-family:'Cinzel', serif;
+      margin-bottom:15px;
+      color:#d6b97b;
+      letter-spacing:2px;
+    }
+
+    .fade{
+      opacity:0;
+      transform:translateY(40px);
+      transition:1s ease;
+    }
+
+    .fade.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .sobre{
+      max-width:750px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    .cards{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:25px;
+      margin-top:40px;
+    }
+
+    .card{
+      background:#141210;
+      border:1px solid #2c2723;
+      padding:30px;
+      width:260px;
+      transition:.4s;
+      position:relative;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:#d6b97b;
+    }
+
+    .galeria{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:15px;
+      margin-top:40px;
+    }
+
+    .galeria img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+      filter:sepia(50%) contrast(95%);
+      transition:.5s;
+    }
+
+    .galeria img:hover{
+      filter:sepia(0%) contrast(110%);
+      transform:scale(1.05);
+    }
+
+    footer{
+      background:#050403;
+      padding:30px;
+      font-size:.8rem;
+      opacity:.6;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="bg-img"></div>
+
+  <div class="hero-content fade">
+    <h1>Casa de Engenho</h1>
+    <p>"Um espaço único de charme e história, que une legado e natureza exuberante."</p>
+    <button class="btn" onclick="scrollToSection('contato')">Agendar Experiência</button>
+  </div>
+</header>
+
+<section class="sobre fade">
+  <h2>O Engenho</h2>
+  <p>
+    Entre paredes que guardam histórias e luzes que revelam encanto, a Casa do Engenho
+    nasce como um espaço onde o rústico encontra o sofisticado.
+  </p>
+</section>
+
+<section class="fade">
+  <h2>Eventos</h2>
+  <div class="cards">
+    <div class="card">Casamentos</div>
+    <div class="card">Celebrações</div>
+    <div class="card">Eventos Exclusivos</div>
+  </div>
+</section>
+
+<section class="fade">
+  <h2>Galeria</h2>
+  <div class="galeria">
+    <img src="img.jpg">
+    <img src="img2.jpg">
+    <img src="img3.jpg">
+  </div>
+</section>
+
+<section id="contato" class="fade">
+  <h2>Contato</h2>
+  <p>Reserve sua data e viva o encanto do engenho</p>
+  <button class="btn" onclick="abrirWhatsApp()">WhatsApp</button>
+</section>
+
+<footer>
+  © 2026 Casa do Engenho
+</footer>
+
+<script>
+  function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  }
+
+  function abrirWhatsApp(){
+    const numero='5583999999999';
+    const mensagem='Olá, gostaria de agendar um evento na Casa do Engenho';
+    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`,'_blank');
+  }
+
+  const elements=document.querySelectorAll('.fade');
+
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+      }
+    });
+  });
+
+  elements.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
